@@ -32,7 +32,8 @@ steps:
   - task: PublishCodeCoverageResults@2
     displayName: Couverture JaCoCo
     inputs:
-      summaryFileLocation: target/site/jacoco/jacoco.xml
+      summaryFileLocation: $(System.DefaultWorkingDirectory)/target/site/jacoco/jacoco.xml
+      pathToSources: $(System.DefaultWorkingDirectory)/src/main/java
 
   - task: CopyFiles@2
     displayName: Copier le JAR
